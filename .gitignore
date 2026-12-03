@@ -1,0 +1,23 @@
+# 주피터 자동 저장 폴더
+.ipynb_checkpoints/
+
+# 데이터 (내려받은 데이터셋, 압축 파일)
+data/
+catanddog/
+catanddog5/
+dogs-vs-cats/
+*.zip
+*.csv
+*.data
+*.jpg
+
+# 학습한 가중치·모델 파일
+*.pth
+*.pt
+
+# 텐서보드 기록
+tensorboard/
+runs/
+
+# 캐글 API 키 (비밀번호와 같음)
+kaggle.json

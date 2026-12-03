@@ -27,18 +27,20 @@
 | - | [troubleshooting.md](troubleshooting.md) | 문서별 오류와 주의사항 | | | |
 
 ## 준비 (데이터)
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter09` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter09
 curl -L -o class2.csv https://github.com/gilbutITbook/080289/raw/main/chap09/data/class2.csv
 curl -L -o ratings_train.txt https://github.com/gilbutITbook/080289/raw/main/chap09/data/ratings_train.txt
 curl -L -o diabetes.csv https://github.com/gilbutITbook/080289/raw/main/chap09/data/diabetes.csv
+cd ..
 ```
 - `class2.csv`는 2장 2-2-2에서 받은 것과 같은 파일이다(9장 폴더 것은 첫 열 `Unnamed: 0`이 있다).
 
-## 캡처·커밋 지점
-각 시점에서 **주피터 화면**(실행 결과)을 캡처하고, 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
+## 커밋 지점
+각 시점에서 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
 
-| 시점(문서·셀) | 노트북 이름 예시 | 화면에 보일 결과 | 커밋 메시지 예시 |
+| 시점(문서·셀) | 노트북 이름 예시 | 확인할 결과 | 커밋 메시지 예시 |
 |---|---|---|---|
 | 01 [셀 3] | `09_01_nlp_terms` | `[('Is', 'VBZ'), ...]` | `9장 9-1-1 토큰화·품사 태깅` |
 | 02 [셀 4] | `09_02_libraries` | Komoran 품사 결과 | `9장 9-1-2 NLTK·KoNLPy` |

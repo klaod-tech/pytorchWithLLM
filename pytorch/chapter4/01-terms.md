@@ -3,8 +3,21 @@
 > ⚠️ 4장은 공식 예제 저장소에 노트북이 없다. 아래 코드는 책 본문의 코드 조각을 **설명을 바탕으로 같은 동작을 하도록 쓴 코드**이므로 **책과 대조 필요**하다.
 > 책의 조각에는 `import` 줄과 입력 데이터가 없어서, 바로 실행할 수 있도록 준비 코드를 **추가**했다. 추가한 셀에는 "(책에 없음)"이라고 표시했다.
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `04_01_terms`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (8초) — 데이터 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter04
+if not exist 04_01_terms.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 04_01_terms.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter04\04_01_terms.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter04` → `04_01_terms.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter04` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 

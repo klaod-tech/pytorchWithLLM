@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap07/python_7장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `# 7.2.1 RNNCell`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `07_02_rnn_cell`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 4분 (243초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter07
+if not exist 07_02_rnn_cell.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 07_02_rnn_cell.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter07\07_02_rnn_cell.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter07` → `07_02_rnn_cell.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter07` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -65,6 +78,8 @@ train_data, test_data = datasets.IMDB.splits(TEXT, LABEL)
 ```
 
 - `datasets.IMDB.splits(TEXT, LABEL)`: 훈련 25000개, 테스트 25000개를 내려받아 나눈다. 처음 실행은 몇 분 걸린다.
+
+> 💡 **멈춘 것처럼 보여도 기다린다.** `downloading aclImdb_v1.tar.gz ... 100%` 분홍 막대(오류 아님)가 나온 뒤에도 압축을 풀고 리뷰 파일 5만 개를 읽느라 **5~10분** 동안 아무 출력 없이 `[*]`로 있다. 아래 셀들도 `[*]`로 줄을 서 있다. **Interrupt·Restart를 누르지 않는다**(처음부터 다시 읽는다). 이 셀 번호가 숫자로 바뀌면 끝난 것이다.
 
 ## [셀 4] 첫 번째 리뷰 보기
 
@@ -288,7 +303,7 @@ def training(epoch, model, trainloader, validloader):
 ## [셀 14] 훈련 실행
 
 ```python
-epochs = 5
+epochs = 1  # ⏱ 변경 (책: epochs = 5)
 train_loss = []
 train_acc = []
 valid_loss = []
@@ -308,7 +323,7 @@ print(end-start)
 
 - `epochs = 5`: 5번 반복한다. 마지막에 처음부터 걸린 초를 출력한다.
 
-> ⏱ **빨리 돌리기**: `epochs = 5` → `epochs = 1`로 바꿔 적는다. CPU에서 5회는 거의 1시간 걸린다(공식 노트북 3315초). 1회로 줄이면 IMDB 내려받기 포함 약 4분(이 PC에서 측정). 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `epochs = 5` → `epochs = 1`로 바꿔 두었다. CPU에서 5회는 거의 1시간 걸린다(공식 노트북 3315초). 1회로 줄이면 IMDB 내려받기 포함 약 4분(이 PC에서 측정). 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```
@@ -355,7 +370,7 @@ def evaluate(epoch, model, testloader):
 ## [셀 16] 테스트 실행
 
 ```python
-epochs = 5
+epochs = 1  # ⏱ 변경 (책: epochs = 5)
 test_loss = []
 test_acc = []
 
@@ -372,7 +387,7 @@ print(end-start)
 
 - 같은 모델을 5번 평가하므로 결과가 5번 똑같이 나온다.
 
-> ⏱ **빨리 돌리기**: `epochs = 5` → `epochs = 1`로 바꿔 적는다. 같은 평가를 반복할 뿐이라 1번이면 충분하다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `epochs = 5` → `epochs = 1`로 바꿔 두었다. 같은 평가를 반복할 뿐이라 1번이면 충분하다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```

@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap06/python_6장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#6.1.1 LeNet`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `06_01_lenet`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (40초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter06
+if not exist 06_01_lenet.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 06_01_lenet.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter06\06_01_lenet.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter06` → `06_01_lenet.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter06` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -14,17 +27,19 @@
 
 **추가 설치**: 아래 [셀 0]에서 `tqdm`, `opencv-python`, `torchsummary`를 설치한다.
 
-**데이터 내려받기** (6장 노트북 폴더에서)
+**데이터 내려받기** (창 ②, `chapter06` 폴더로 이동한 뒤)
 
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter06
 curl -L -o dogs-vs-cats.zip https://github.com/gilbutITbook/080289/raw/main/chap06/data/dogs-vs-cats.zip
 mkdir dogs-vs-cats
 tar -xf dogs-vs-cats.zip -C dogs-vs-cats
+cd ..
 ```
 
-위처럼 받았다면 경로를 이렇게 바꾼다. **슬래시(`/`)는 그대로** 둔다. [셀 6]이 `/`로 파일 이름을 잘라 레이블을 정하기 때문이다.
+코드의 경로는 이미 아래처럼 바꿔 두었다(`# ★ 변경`). **슬래시(`/`)는 그대로** 둔다. [셀 6]이 `/`로 파일 이름을 잘라 레이블을 정하기 때문이다.
 
-| 셀 | 책 경로 | 바꿀 경로 |
+| 셀 | 책 경로 | 이 문서 코드 (이미 바꿈) |
 |---|---|---|
 | [셀 3] | `r'../chap06/data/dogs-vs-cats/Cat/'` | `r'dogs-vs-cats/Cat/'` |
 | [셀 3] | `r'../chap06/data/dogs-vs-cats/Dog/'` | `r'dogs-vs-cats/Dog/'` |
@@ -104,8 +119,8 @@ class ImageTransform():
 ## [셀 3] 이미지 경로 모으고 훈련/검증/테스트로 나누기
 
 ```python
-cat_directory = r'../chap06/data/dogs-vs-cats/Cat/'
-dog_directory = r'../chap06/data/dogs-vs-cats/Dog/'
+cat_directory = r'dogs-vs-cats/Cat/'  # ★ 변경 (책: r'../chap06/data/dogs-vs-cats/Cat/')
+dog_directory = r'dogs-vs-cats/Dog/'  # ★ 변경 (책: r'../chap06/data/dogs-vs-cats/Dog/')
 
 cat_images_filepaths = sorted([os.path.join(cat_directory, f) for f in os.listdir(cat_directory)])   
 dog_images_filepaths = sorted([os.path.join(dog_directory, f) for f in os.listdir(dog_directory)])
@@ -403,11 +418,11 @@ def train_model(model, dataloader_dict, criterion, optimizer, num_epoch):
 ```python
 import time
 
-num_epoch = 10
+num_epoch = 1  # ⏱ 변경 (책: num_epoch = 10)
 model = train_model(model, dataloader_dict, criterion, optimizer, num_epoch)
 ```
 
-> ⏱ **빨리 돌리기**: `num_epoch = 10` → `num_epoch = 2`로 바꿔 적는다. 약 1분. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `num_epoch = 10` → `num_epoch = 1`로 바꿔 두었다. 약 1분. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```
@@ -454,7 +469,7 @@ res = pd.DataFrame({
 res.sort_values(by='id', inplace=True)
 res.reset_index(drop=True, inplace=True)
 
-res.to_csv('../chap06/data/LesNet.csv', index=False)
+res.to_csv('LesNet.csv', index=False)  # ★ 변경 (책: '../chap06/data/LesNet.csv')
 ```
 
 - `test_path.split('/')[-1].split('.')[1]`: `cat.115.jpg`에서 번호 `115`를 꺼낸다.

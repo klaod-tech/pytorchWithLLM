@@ -16,7 +16,9 @@
 |---|---|
 | [셀 6]에서 `TypeError` (`corpus_iterable` ... `str`) | Gensim 버전에 따라 파일 경로 문자열을 바로 못 받는다. `FastText(corpus_file='peter.txt', vector_size=4, window=3, min_count=1, epochs=10)`처럼 `corpus_file=`을 붙인다(책과 다름, 확인 필요). |
 | `KeyError: "Key 'hook' not present"` | 그 단어가 학습 데이터에 없다. 경로가 맞는지(파일을 제대로 읽었는지) 확인한다. |
-| [셀 9]가 오래 걸리거나 메모리 부족 | `wiki.ko.vec`가 매우 크다. 시간이 없으면 [셀 9]~[셀 11]은 건너뛴다. |
+| 03 [셀 9] `FileNotFoundError: ... 'wiki.ko.vec'` | 파일을 아직 안 받았거나 다른 폴더에 받았다. "준비"의 한국어 단어 벡터 블록을 창 ②에서 실행해 `chapter10` 폴더에 받는다(2.3GB). |
+| 03 [셀 9]가 오래 걸리거나 메모리 부족 | `limit=300000`을 빠뜨리면 88만 단어를 다 읽어 오래 걸린다. 다른 노트북 커널을 Running 탭에서 꺼서 메모리를 확보한다. |
+| 03 [셀 11] `KeyError: "Key '육식동물' not present"` | `limit`을 30만보다 작게 적었다. `limit=300000`으로 [셀 9]를 다시 실행한다. |
 
 ## 04-glove.md (10-1-4 횟수/예측 기반 임베딩 (GloVe))
 

@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap10/python_10장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#10.2.1 Seq2seq`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `10_05_seq2seq`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 1시간 14분 (4434초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
+if not exist 10_05_seq2seq.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 10_05_seq2seq.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter10\10_05_seq2seq.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter10` → `10_05_seq2seq.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter10` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -13,13 +26,15 @@
 
 ## 준비
 
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter10` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
 curl -L -o eng-fra.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/eng-fra.txt
+cd ..
 ```
 - 영어-프랑스어 문장 쌍(약 9.5MB).
 
-| 셀 | 책 경로 | 바꿀 경로 |
+| 셀 | 책 경로 | 이 문서 코드 (이미 바꿈) |
 |---|---|---|
 | [셀 3] | `'../chap10/data/%s-%s.txt'` | `'%s-%s.txt'` |
 | [셀 9] | `'../chap10/data/mytraining.pt'` | `'mytraining.pt'` |
@@ -102,7 +117,7 @@ def read_file(loc, lang1, lang2):
     return df
 
 def process_data(lang1,lang2):
-    df = read_file('../chap10/data/%s-%s.txt' % (lang1, lang2), lang1, lang2)
+    df = read_file('%s-%s.txt' % (lang1, lang2), lang1, lang2)  # ★ 변경 (책: '../chap10/data/%s-%s.txt')
     sentence1, sentence2 = read_sentence(df, lang1, lang2)
 
     input_lang = Lang()
@@ -278,7 +293,7 @@ def trainModel(model, input_lang, output_lang, pairs, num_iteration=20000):
             total_loss_iterations = 0
             print('%d %.4f' % (iter, average_loss))
           
-    torch.save(model.state_dict(), '../chap10/data/mytraining.pt')
+    torch.save(model.state_dict(), 'mytraining.pt')  # ★ 변경 (책: '../chap10/data/mytraining.pt')
     return model
 ```
 
@@ -336,7 +351,7 @@ print('Input : {} Output : {}'.format(input_size, output_size))
 embed_size = 256
 hidden_size = 512
 num_layers = 1
-num_iteration = 75000
+num_iteration = 5000  # ⏱ 변경 (책: num_iteration = 75000)
 
 encoder = Encoder(input_size, hidden_size, embed_size, num_layers)
 decoder = Decoder(output_size, hidden_size, embed_size, num_layers)
@@ -353,7 +368,7 @@ model = trainModel(model, input_lang, output_lang, pairs, num_iteration)
 - 임베딩 256, 은닉 512, 층 1.
 - `num_iteration = 75000`: 문장 7만 5천 개로 학습한다.
 
-> ⏱ **빨리 돌리기**: `num_iteration = 75000` → `num_iteration = 5000`로 바꿔 적는다. CPU에서 7만 5천 번은 몇 시간 걸린다. 5000이면 손실이 한 번 출력된다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `num_iteration = 75000` → `num_iteration = 5000`로 바꿔 두었다. CPU에서 7만 5천 번은 몇 시간 걸린다. 5000이면 손실이 한 번 출력된다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```
@@ -486,10 +501,10 @@ attn_decoder1 = AttnDecoderRNN(hidden_size, output_size, dropout_p=0.1).to(devic
 print(encoder1)
 print(attn_decoder1)
 
-attn_model = trainIters(encoder1, attn_decoder1, 75000, print_every=5000, plot_every=100, learning_rate=0.01)
+attn_model = trainIters(encoder1, attn_decoder1, 5000, print_every=5000, plot_every=100, learning_rate=0.01)  # ⏱ 변경 (책: 75000)
 ```
 
-> ⏱ **빨리 돌리기**: `trainIters(encoder1, attn_decoder1, 75000, ...)`의 `75000` → `5000`로 바꿔 적는다. 위와 같은 이유. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `trainIters(encoder1, attn_decoder1, 75000, ...)`의 `75000` → `5000`로 바꿔 두었다. 위와 같은 이유. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```

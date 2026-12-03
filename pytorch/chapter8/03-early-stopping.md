@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap08/es-python_8장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `# 8.3.3 조기종료`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `08_03_early_stopping`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 7분 (409초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter08
+if not exist 08_03_early_stopping.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 08_03_early_stopping.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter08\08_03_early_stopping.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter08` → `08_03_early_stopping.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter08` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -13,18 +26,20 @@
 
 ## 준비
 
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter08` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter08
 curl -L -o archive.zip https://github.com/gilbutITbook/080289/raw/main/chap08/data/archive.zip
 mkdir archive
 tar -xf archive.zip -C archive
 mkdir img
+cd ..
 ```
 - `archive.zip`(약 46MB) 안에 `train/`, `test/`가 바로 들어 있어서 `archive` 폴더를 먼저 만든다. 훈련 498장, 테스트 500장.
 - `img` 폴더: 마지막 셀이 그래프와 모델을 여기에 저장한다.
 - ResNet50 사전 학습 가중치(약 100MB)는 코드가 자동으로 내려받는다.
 
-| 셀 | 책 경로 | 바꿀 경로 |
+| 셀 | 책 경로 | 이 문서 코드 (이미 바꿈) |
 |---|---|---|
 | [셀 4] | `r'../chap08/data/archive/train'`, `r'../chap08/data/archive/test'` | `r'archive/train'`, `r'archive/test'` |
 | [셀 7] | `path='../chap08/data/checkpoint.pt'` | `path='checkpoint.pt'` |
@@ -100,14 +115,14 @@ val_transform = transforms.Compose([
 
 ```python
 train_dataset = datasets.ImageFolder(
-    root=r'../chap08/data/archive/train',
+    root=r'archive/train',  # ★ 변경 (책: r'../chap08/data/archive/train')
     transform=train_transform
 )
 train_dataloader = torch.utils.data.DataLoader(
     train_dataset, batch_size=32, shuffle=True,
 )
 val_dataset = datasets.ImageFolder(
-    root=r'../chap08/data/archive/test',
+    root=r'archive/test',  # ★ 변경 (책: r'../chap08/data/archive/test')
     transform=val_transform
 )
 val_dataloader = torch.utils.data.DataLoader(
@@ -165,7 +180,7 @@ class LRScheduler():
 
 ```python
 class EarlyStopping():
-    def __init__(self, patience=5, verbose=False, delta=0, path='../chap08/data/checkpoint.pt'):
+    def __init__(self, patience=5, verbose=False, delta=0, path='checkpoint.pt'):  # ★ 변경 (책: '../chap08/data/checkpoint.pt')
         self.patience = patience
         self.verbose = verbose
         self.counter = 0
@@ -247,14 +262,14 @@ Computation device: cpu
 
 ```python
 lr = 0.001
-epochs = 100
+epochs = 1  # ⏱ 변경 (책: epochs = 100)
 optimizer = optim.Adam(model.parameters(), lr=lr)
 criterion = nn.CrossEntropyLoss()
 ```
 
 - `epochs = 100`: 최대 100번. 조기 종료가 켜져 있으면 그 전에 멈춘다.
 
-> ⏱ **빨리 돌리기**: `epochs = 100` → `epochs = 2`로 바꿔 적는다. CPU에서 에포크 하나에 약 6분 걸린다(공식 노트북 기준). 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `epochs = 100` → `epochs = 1`로 바꿔 두었다. CPU에서 에포크 하나에 약 6분 걸린다(공식 노트북 기준). 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 ## [셀 11] 그래프·모델 파일 이름
 
@@ -403,7 +418,7 @@ plt.plot(val_accuracy, color='blue', label='validation accuracy')
 plt.xlabel('Epochs')
 plt.ylabel('Accuracy')
 plt.legend()
-plt.savefig(f"../chap08/img/{acc_plot_name}.png")
+plt.savefig(f"img/{acc_plot_name}.png")  # ★ 변경 (책: "../chap08/img/{acc_plot_name}.png")
 plt.show()
 
 plt.figure(figsize=(10, 7))
@@ -412,11 +427,11 @@ plt.plot(val_loss, color='red', label='validation loss')
 plt.xlabel('Epochs')
 plt.ylabel('Loss')
 plt.legend()
-plt.savefig(f"../chap08/img/{loss_plot_name}.png")
+plt.savefig(f"img/{loss_plot_name}.png")  # ★ 변경 (책: "../chap08/img/{loss_plot_name}.png")
 plt.show()
     
 print('Saving model...')
-torch.save(model.state_dict(), f"../chap08/img/{model_name}.pth")
+torch.save(model.state_dict(), f"img/{model_name}.pth")  # ★ 변경 (책: "../chap08/img/{model_name}.pth")
 print('TRAINING COMPLETE')
 ```
 

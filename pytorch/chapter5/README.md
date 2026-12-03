@@ -12,7 +12,7 @@
 - **▼ 출력값** 표시가 붙은 블록은 **실행 결과**다(내 결과와 숫자가 달라도 괜찮다).
 - 훈련 셀 아래 `⏱ 빨리 돌리기`가 있으면 에포크 숫자만 줄여 적어도 된다. 정확도·그래프가 책·실행 결과 블록과 달라도 괜찮다(교수님 기준: 정확도는 보지 않음).
 - `[셀 0] 추가 설치`가 있으면 먼저 실행 → **Kernel → Restart** → 셀 맨 앞에 `#`을 붙여 막는다. 한 번 설치하면 같은 가상환경에서는 다시 안 한다.
-- 문서의 "준비"에 있는 **경로 바꾸기** 표대로 경로를 바꿔 적는다.
+- 코드의 데이터 경로는 **파일 이름만** 쓰도록 이미 바꿔 두었다(`# ★ 변경 (책: ...)`). 데이터는 **노트북과 같은 폴더**에 받는다.
 
 ## 진행 순서
 | 순서 | 문서 | 내용 | 교재 | 추가 설치 | CPU 소요 |
@@ -23,21 +23,23 @@
 | - | [troubleshooting.md](troubleshooting.md) | 문서별 오류와 책 코드 버그 | | | |
 
 ## 준비 (데이터)
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter05` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter05
 curl -L -o catanddog.zip https://github.com/gilbutITbook/080289/raw/main/chap05/data/catanddog.zip
 mkdir catanddog
 tar -xf catanddog.zip -C catanddog
 curl -L -o cat.jpg https://github.com/gilbutITbook/080289/raw/main/chap05/data/cat.jpg
+cd ..
 ```
 - ZIP 안에 맨 위 폴더가 없어서 `catanddog` 폴더를 먼저 만들고 그 안에 푼다.
-- 6장에도 이름이 같은 `catanddog`가 있지만 **내용이 다르다**(5장: 훈련 385 / 테스트 98, 6장: 훈련 529 / 테스트 12). 6장 데이터를 받기 전에 5장 것은 `ren catanddog catanddog5`처럼 이름을 바꿔 두거나 다른 폴더에서 실습한다.
+- 6장에도 이름이 같은 `catanddog`가 있지만 **내용이 다르다**(5장: 훈련 385 / 테스트 98, 6장: 훈련 529 / 테스트 12). 장별 폴더(`chapter05`, `chapter06`)에 따로 받으므로 섞이지 않는다.
 - 01의 FashionMNIST(약 30MB)와 02의 ResNet18 가중치(약 45MB)는 코드가 **자동으로** 내려받는다(인터넷 필요).
 
-## 캡처·커밋 지점
-각 시점에서 **주피터 화면**(실행 결과)을 캡처하고, 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
+## 커밋 지점
+각 시점에서 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
 
-| 시점(문서·셀) | 노트북 이름 예시 | 화면에 보일 결과 | 커밋 메시지 예시 |
+| 시점(문서·셀) | 노트북 이름 예시 | 확인할 결과 | 커밋 메시지 예시 |
 |---|---|---|---|
 | 01 [셀 8] | `05_01_cnn_fashionmnist` | DNN `Iteration: 500 ... Accuracy: 8x%` | `5장 5-2 DNN 학습` |
 | 01 [셀 11] | `05_01_cnn_fashionmnist` | CNN `Accuracy: 8x~89%` (DNN보다 높음) | `5장 5-2 CNN 학습` |

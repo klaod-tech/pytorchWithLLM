@@ -4,8 +4,21 @@
 > [셀 2]는 책 페이지의 **설명을 바탕으로 같은 동작을 하도록 쓴 코드**이므로 **책과 대조 필요**하다.
 > 책 코드는 모델과 데이터가 이미 있다고 가정한 형태이다. 그래서 바로 실행할 수 있도록 [셀 1]에 연습용 준비 코드를 **추가**했다(책에는 없음).
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `02_05_tensorboard`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (9초) — 데이터 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter02
+if not exist 02_05_tensorboard.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 02_05_tensorboard.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter02\02_05_tensorboard.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter02` → `02_05_tensorboard.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter02` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -53,7 +66,7 @@ num_epochs = 50
 ```python
 from torch.utils.tensorboard import SummaryWriter
 
-writer = SummaryWriter("../chap02/tensorboard")
+writer = SummaryWriter("tensorboard")  # ★ 변경 (책: "../chap02/tensorboard")
 
 for epoch in range(num_epochs):
     model.train()
@@ -69,7 +82,7 @@ for epoch in range(num_epochs):
 writer.close()
 ```
 
-- `SummaryWriter("../chap02/tensorboard")`: 기록 파일을 저장할 폴더를 정한다. 폴더가 없으면 새로 만든다.
+- `SummaryWriter("tensorboard")`: 기록 파일을 저장할 폴더를 정한다. 폴더가 없으면 새로 만든다.
 - `model.train()`: 모델을 훈련 모드로 바꾼다.
 - `outputs = model(x)`: 예측값을 계산한다.
 - `loss = criterion(outputs, y)`: 예측과 정답의 차이(손실)를 계산한다.
@@ -81,12 +94,20 @@ writer.close()
 
 ## [실행] 텐서보드 화면 보기 (Anaconda Prompt)
 
-노트북이 있는 폴더로 이동한 뒤 아래처럼 실행하고, 브라우저에서 `http://localhost:6006`을 연다.
+창 ②에서 노트북이 있는 폴더로 이동한 뒤 실행한다.
 
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter02
 conda activate 가상환경이름
-tensorboard --logdir=../chap02/tensorboard --port=6006
+tensorboard --logdir=tensorboard --port=6006
 ```
+
+1. 마지막 줄에 `TensorBoard 2.x at http://localhost:6006/ (Press CTRL+C to quit)`가 나오면 켜진 것이다. **창 ②는 이 상태로 계속 멈춰 있다(정상).** 텐서보드가 켜져 있는 동안 이 창에는 다른 명령을 칠 수 없다.
+2. 브라우저 새 탭에서 `http://localhost:6006`을 연다. 위쪽 **SCALARS** 탭에 `Loss` 그래프가 보이면 된다.
+3. 다 봤으면 창 ②를 클릭하고 **Ctrl+C**를 누른다. 프롬프트(`>`)가 다시 나오면 텐서보드가 꺼진 것이다.
+4. `cd ..`로 작업폴더로 돌아온다. 이제 창 ②에서 git·curl을 다시 쓸 수 있다.
+
+- `No dashboards are active` 화면이 나오면: 학습 셀을 실행하지 않았거나, 다른 폴더에서 텐서보드를 켠 것이다. Ctrl+C로 끄고 `chapter02` 폴더에서 다시 켠다.
 
 ---
 다음: [06-car-evaluation.md](06-car-evaluation.md)

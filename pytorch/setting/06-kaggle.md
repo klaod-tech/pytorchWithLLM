@@ -94,8 +94,8 @@ submission.head()
 - 가장 확실한 방법: 캐글 노트북 메뉴 **File → Download Notebook**으로 `.ipynb`를 받아 작업폴더에 넣고, 창 ②에서 `git add .` → `git commit -m "캐글 타이타닉 제출"` → `git push`.
 - 캐글 노트북의 **File → Link to GitHub**로 바로 올리는 기능도 있다(메뉴 이름과 동작은 확인 필요).
 
-## 캡처·커밋 지점
-| 시점(절) | 화면에 보일 결과 | 커밋 메시지 예시 |
+## 커밋 지점
+| 시점(절) | 확인할 결과 | 커밋 메시지 예시 |
 |---|---|---|
 | 1절 | 대회 페이지에 참가 완료 표시 | - |
 | 4절 2번 | `submission.head()` 표 (`PassengerId`, `Survived`) | - |

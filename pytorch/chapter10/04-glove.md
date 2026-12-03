@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap10/python_10장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#10.1.4 횟수/예측기반 임베딩`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `10_04_glove`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간**: 측정 안 함 (외부 대용량 파일이 필요한 문서).
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
+if not exist 10_04_glove.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 10_04_glove.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter10\10_04_glove.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter10` → `10_04_glove.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter10` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -14,9 +27,9 @@
 
 **GloVe 파일 받기** (공식 저장소에 없음, **약 800MB**)
 1. 브라우저로 https://nlp.stanford.edu/data/glove.6B.zip 을 내려받는다(또는 창 ②에서 `curl -L -o glove.6B.zip https://nlp.stanford.edu/data/glove.6B.zip`).
-2. 압축을 풀어 `glove.6B.100d.txt`(약 330MB)만 작업폴더에 둔다.
+2. 압축을 풀어 `glove.6B.100d.txt`(약 330MB)만 `C:\Users\301B-00\pytorchLLM\chapter10` 폴더에 둔다.
 - `.gitignore`에 `glove.6B.*`를 추가해 깃허브에 올라가지 않게 한다(100MB 넘으면 푸시가 거부된다).
-- [셀 1]의 `datapath('../chap10/data/glove.6B.100d.txt')`는 **절대 경로**로 바꾼다: `datapath(r'C:\Users\301B-00\pytorchTest\glove.6B.100d.txt')` (아래 오류 대처 참고).
+- [셀 1]의 `datapath('../chap10/data/glove.6B.100d.txt')`는 **절대 경로**로 바꾼다: `datapath(r'C:\Users\301B-00\pytorchLLM\chapter10\glove.6B.100d.txt')` (아래 오류 대처 참고).
 - 추가 설치: Gensim(앞에서 했으면 생략).
 
 ---

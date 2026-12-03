@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap08/python_8장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#8.3.2 배치 정규화와 드롭아웃`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `08_01_batch_norm`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (58초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter08
+if not exist 08_01_batch_norm.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 08_01_batch_norm.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter08\08_01_batch_norm.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter08` → `08_01_batch_norm.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter08` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -12,7 +25,7 @@
 
 ## 준비
 
-- 데이터: FashionMNIST를 **코드가 자동으로 내려받는다**(약 30MB). `'../chap08/data/'`에 저장된다(노트북 폴더에 두려면 `'data/'`로 바꾼다).
+- 데이터: FashionMNIST를 **코드가 자동으로 내려받는다**(약 30MB). 노트북 옆 `data` 폴더에 저장된다(경로는 코드에 이미 반영).
 - 추가 설치 없음.
 
 ---
@@ -34,7 +47,7 @@ import torch.optim as optim
 ## [셀 2] FashionMNIST 내려받기
 
 ```python
-trainset = torchvision.datasets.FashionMNIST(root='../chap08/data/', train=True, 
+trainset = torchvision.datasets.FashionMNIST(root='data/', train=True,   # ★ 변경 (책: '../chap08/data/')
                                         download=True, 
                                         transform=transforms.ToTensor())
 ```
@@ -243,7 +256,7 @@ opt_bn = optim.SGD(model_bn.parameters(), lr=0.01)
 ```python
 loss_arr = []
 loss_bn_arr = []
-max_epochs = 20
+max_epochs = 1  # ⏱ 변경 (책: max_epochs = 20)
 
 for epoch in range(max_epochs):
     for i, data in enumerate(trainloader, 0):
@@ -273,7 +286,7 @@ for epoch in range(max_epochs):
 - `loss_arr`, `loss_bn_arr`: 손실을 모아 둔다.
 - 에포크마다 노랑(Normal)·파랑(BatchNorm) 손실 그래프를 그린다. 파랑이 더 빨리 내려가면 배치 정규화 효과다.
 
-> ⏱ **빨리 돌리기**: `max_epochs = 20` → `max_epochs = 2`로 바꿔 적는다. 에포크마다 그래프가 하나씩 나오므로 그래프도 2개로 준다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `max_epochs = 20` → `max_epochs = 1`로 바꿔 두었다. 에포크마다 그래프가 하나씩 나오므로 그래프도 1개로 준다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 에포크마다 손실 그래프가 하나씩 나온다.
 

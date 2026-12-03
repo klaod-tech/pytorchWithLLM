@@ -6,7 +6,7 @@
 
 | 상황 | 설명 |
 |---|---|
-| [셀 1]이 끝나지 않음 | `nltk.download()`가 띄운 NLTK Downloader 창이 열려 있다. 작업 표시줄에서 찾아 닫는다. |
+| [셀 1]이 `[*]`로 끝나지 않음 | 책처럼 `nltk.download()`(괄호 안 비움)로 적어서 NLTK Downloader 창이 열려 있다. ① 작업 표시줄에서 **NLTK Downloader** 창을 찾는다 → ② 아무것도 고르지 않고 **X**로 닫는다 → ③ `Resource punkt not found`가 나오면 `nltk.download('punkt')`로 고쳐 다시 실행한다. |
 | `Resource punkt_tab not found` | NLTK 3.8.2 이상이 설치됐다. [셀 0]처럼 `"nltk==3.8.1"`로 설치하고 Kernel → Restart. |
 
 ## 02-libraries.md (9-1-2 자연어 처리 라이브러리 (NLTK, KoNLPy))

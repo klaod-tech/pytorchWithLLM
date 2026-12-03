@@ -21,6 +21,7 @@
 
 - `metric(preds, target)`은 **해당 배치만의** 정확도이고, `metric.compute()`는 **전체 누적** 정확도이다.
 - 다음 에포크에서 새로 계산하려면 `metric.reset()`으로 쌓인 값을 지운다.
+- `UserWarning: pkg_resources is deprecated as an API` (빨간 상자): torchmetrics 0.10이 옛 기능(`pkg_resources`)을 쓴다는 **경고**일 뿐이다. 아래에 `tensor(0.xxxx)`가 나오면 정상이다. 2-2-7에서 `setuptools==59.5.0`을 설치하면 이 경고도 사라진다.
 
 ## 05-tensorboard.md (2-2-7 훈련 과정 모니터링)
 

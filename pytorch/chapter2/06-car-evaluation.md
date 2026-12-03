@@ -3,8 +3,21 @@
 > 출처: 출판사 공식 예제 `chap02/python_2장.ipynb` (코드는 노트북 그대로)
 > 데이터: `car_evaluation.csv` — https://github.com/gilbutITbook/080289 의 `chap02/data/` 폴더에 있다.
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `02_06_car_evaluation`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (12초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter02
+if not exist 02_06_car_evaluation.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 02_06_car_evaluation.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter02\02_06_car_evaluation.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter02` → `02_06_car_evaluation.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter02` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -23,8 +36,14 @@
 
 ## 준비
 
-- `car_evaluation.csv`를 내려받아 둔다. 세팅 문서 규칙대로 **노트북과 같은 폴더**에 두었다면 [셀 2]의 경로를 `'car_evaluation.csv'`로 바꾼다.
-- 추가 설치는 필요 없다(세팅 문서의 공통 설치로 충분하다).
+창 ②에서 (`chapter02` 폴더로 이동한 뒤 받는다):
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter02
+curl -L -o car_evaluation.csv https://github.com/gilbutITbook/080289/raw/main/chap02/data/car_evaluation.csv
+cd ..
+```
+- **경로**: [셀 2]의 `r'../chap02/data/car_evaluation.csv'` → `r'car_evaluation.csv'` — 코드에 이미 반영함(`# ★ 변경`)
+- 추가 설치 없음
 
 ---
 
@@ -48,7 +67,7 @@ import seaborn as sns
 ## [셀 2] 데이터 불러오기
 
 ```python
-dataset = pd.read_csv(r'../chap02/data/car_evaluation.csv')
+dataset = pd.read_csv(r'car_evaluation.csv')  # ★ 변경 (책: r'../chap02/data/car_evaluation.csv')
 ```
 
 - `pd.read_csv(r'...')`: CSV 파일을 읽는다. `r`을 붙이면 경로의 `\`를 그대로 읽는다.
@@ -288,7 +307,7 @@ GPU가 있으면 GPU를, 없으면 CPU를 쓴다. 지금 실습 환경에서는 
 ## [셀 17] 모델 훈련
 
 ```python
-epochs = 500
+epochs = 50  # ⏱ 변경 (책: epochs = 500)
 aggregated_losses = []
 train_outputs = train_outputs.to(device=device, dtype=torch.int64)
 for i in range(epochs):
@@ -307,7 +326,7 @@ for i in range(epochs):
 print(f'epoch: {i:3} loss: {single_loss.item():10.10f}')
 ```
 
-> ⏱ **빨리 돌리기**: `epochs = 500` → `epochs = 50`로 바꿔 적는다. 몇 초면 끝난다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `epochs = 500` → `epochs = 50`로 바꿔 두었다. 몇 초면 끝난다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 - `epochs = 500`: 훈련 데이터 전체를 500번 반복해서 학습한다.
 - `train_outputs.to(device=..., dtype=torch.int64)`: 정답을 장치로 옮기고 정수형으로 바꾼다. CrossEntropyLoss는 정답이 정수여야 한다.

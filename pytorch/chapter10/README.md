@@ -27,30 +27,32 @@
 | - | [troubleshooting.md](troubleshooting.md) | 문서별 오류와 책 코드 버그 | | | |
 
 ## 준비 (데이터)
-창 ②에서 `cd /d 작업폴더` 후 (공식 저장소에 있는 파일):
+창 ②에서 (공식 저장소에 있는 파일, `chapter10` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
 curl -L -o class2.csv https://github.com/gilbutITbook/080289/raw/main/chap10/data/class2.csv
 curl -L -o peter.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/peter.txt
 curl -L -o eng-fra.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/eng-fra.txt
 curl -L -o training.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/training.txt
 curl -L -o validing.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/validing.txt
 curl -L -o testing.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/testing.txt
+cd ..
 ```
 
 **외부·자동으로 받는 큰 파일**
 | 문서 | 파일 | 크기 | 받는 법 |
 |---|---|---|---|
-| 03 (선택) | `wiki.ko.vec` | 1GB 이상(확인 필요) | `curl -L -o wiki.ko.vec https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.ko.vec` |
+| 03 (선택) | `wiki.ko.vec` | 2.3GB (약 2분 30초) | `curl -L -o wiki.ko.vec https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.ko.vec` |
 | 04 | `glove.6B.100d.txt` | zip 약 800MB → 압축 푼 파일 약 330MB | https://nlp.stanford.edu/data/glove.6B.zip 받아서 압축 풀기 |
 | 06 | BERT `bert-base-uncased` | 약 440MB | 코드가 자동으로 받음 |
 | 07 | BERT `bert-base-multilingual-cased` | 약 680MB | 코드가 자동으로 받음 |
 
 - 100MB가 넘는 파일은 깃허브에 올릴 수 없다. `.gitignore`에 `*.vec`, `glove.6B.*`를 추가해 둔다.
 
-## 캡처·커밋 지점
-각 시점에서 **주피터 화면**(실행 결과)을 캡처하고, 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
+## 커밋 지점
+각 시점에서 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
 
-| 시점(문서·셀) | 노트북 이름 예시 | 화면에 보일 결과 | 커밋 메시지 예시 |
+| 시점(문서·셀) | 노트북 이름 예시 | 확인할 결과 | 커밋 메시지 예시 |
 |---|---|---|---|
 | 01 [셀 1] | `10_01_sparse` | `array([2, 2, 1, 0, 1, 0])` | `10장 10-1-1 희소 표현` |
 | 02 [셀 4] | `10_02_count_based` | 3×3 TF-IDF 유사도 행렬 | `10장 10-1-2 횟수 기반 임베딩` |

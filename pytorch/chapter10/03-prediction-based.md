@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap10/python_10장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#10.1.3 예측기반 임베딩`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `10_03_prediction_based`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
-> ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (9초) — 데이터 내려받기 포함. [셀 9]~[셀 11](한국어 FastText, 외부 파일) 제외. 2026-12-02 측정.
+> ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (9초) — 데이터 내려받기 포함. [셀 9]~[셀 11](한국어 FastText) 제외. [셀 9]~[셀 11]은 내려받기 약 2분 30초 + 불러오기 약 1분 20초 (2026-12-03 측정).
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
+if not exist 10_03_prediction_based.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 10_03_prediction_based.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter10\10_03_prediction_based.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter10` → `10_03_prediction_based.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter10` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -17,12 +30,23 @@
 
 ## 준비
 
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter10` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
 curl -L -o peter.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/peter.txt
+cd ..
 ```
-- 피터 팬 이야기 짧은 글이다. 경로: [셀 1], [셀 6]의 `"../chap10/data/peter.txt"` → `"peter.txt"`
-- **[셀 9]~[셀 11] (한국어 FastText)은 `wiki.ko.vec` 파일이 필요하다.** 공식 저장소에 없고, 페이스북이 공개한 사전 학습 파일이라 **용량이 매우 크다**(1GB 이상으로 알려짐, 확인 필요). 받으려면 `curl -L -o wiki.ko.vec https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.ko.vec`. 시간이 없으면 [셀 9]~[셀 11]은 건너뛴다.
+- 피터 팬 이야기 짧은 글이다. 경로: [셀 1], [셀 6]의 `"../chap10/data/peter.txt"` → `"peter.txt"` — 코드에 이미 반영함(`# ★ 변경`)
+
+**한국어 단어 벡터 받기** ([셀 9]~[셀 11]용, 창 ②, **2.3GB**, 이 PC에서 약 2분 30초)
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
+curl -L -o wiki.ko.vec https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.ko.vec
+cd ..
+```
+- 페이스북이 공개한 한국어 위키백과 FastText 벡터(88만 단어 × 300차원)다. 공식 저장소에는 없다.
+- curl 진행 표시의 `% Total` 칸이 100이 되고 프롬프트(`>`)가 다시 나오면 다 받은 것이다. **받는 동안 창 ②에는 다른 명령을 칠 수 없다.** 그동안 주피터에서 [셀 1]~[셀 8]을 하면 된다.
+- 너무 커서 깃허브에 올라가면 안 된다. 작업폴더의 `.gitignore`에 `*.vec` 줄이 있는지 확인한다(없으면 맨 아래에 `*.vec` 한 줄을 추가하고 저장).
 - 추가 설치: NLTK, Gensim(아래 [셀 0]. 9장에서 설치했으면 건너뛴다).
 
 ---
@@ -50,7 +74,7 @@ warnings.filterwarnings(action = 'ignore')
 import gensim 
 from gensim.models import Word2Vec
   
-sample = open("../chap10/data/peter.txt", "r", encoding='UTF8')
+sample = open("peter.txt", "r", encoding='UTF8')  # ★ 변경 (책: "../chap10/data/peter.txt")
 s = sample.read() 
   
 f = s.replace("\n", " ")
@@ -151,10 +175,10 @@ Cosine similarity between 'peter' hook' - Skip Gram :  0.52016735
 from gensim.test.utils import common_texts
 from gensim.models import FastText
 
-model = FastText('../chap10/data/peter.txt', vector_size=4, window=3, min_count=1, epochs=10)
+model = FastText('peter.txt', vector_size=4, window=3, min_count=1, epochs=10)  # ★ 변경 (책: '../chap10/data/peter.txt')
 ```
 
-- `FastText('../chap10/data/peter.txt', vector_size=4, window=3, min_count=1, epochs=10)`: 4차원 벡터, 앞뒤 3단어, 10번 반복.
+- `FastText('peter.txt', vector_size=4, window=3, min_count=1, epochs=10)`: 4차원 벡터, 앞뒤 3단어, 10번 반복.
 
 ## [셀 7] FastText: peter와 wendy
 
@@ -180,16 +204,17 @@ print(sim_score)
 0.043825187
 ```
 
-## [셀 9] 한국어 사전 학습 벡터 불러오기 (선택)
+## [셀 9] 한국어 사전 학습 벡터 불러오기
 
 ```python
 from gensim.models import KeyedVectors
 
-model_kr = KeyedVectors.load_word2vec_format('../chap10/data/wiki.ko.vec')
+model_kr = KeyedVectors.load_word2vec_format('wiki.ko.vec', limit=300000)  # ★ 변경 (책: '../chap10/data/wiki.ko.vec', limit 없음)
 ```
 
-- `KeyedVectors.load_word2vec_format(...)`: 미리 학습된 한국어 단어 벡터 파일을 불러온다. 몇 분 걸리고 메모리를 많이 쓴다.
-- 경로: `'../chap10/data/wiki.ko.vec'` → `'wiki.ko.vec'`
+- `KeyedVectors.load_word2vec_format(...)`: 미리 학습된 한국어 단어 벡터 파일을 불러온다.
+- `limit=300000`: 자주 나오는 단어 **앞쪽 30만 개만** 읽는다(이 PC에서 약 1분 20초). 책처럼 88만 개를 다 읽으면 몇 분 더 걸리고 메모리도 많이 쓴다. [셀 11]의 `육식동물`이 26만 번째쯤이라 30만보다 줄이면 `KeyError`가 난다.
+- 출력 없이 `[*]`로 1분 넘게 있어도 정상이다. 셀 번호가 숫자로 바뀌면 [셀 10]으로 간다.
 
 ## [셀 10] '노력'과 비슷한 단어
 
@@ -203,6 +228,8 @@ for similar_word in model_kr.similar_by_word(find_similar_to):
 ```
 
 - `similar_by_word('노력')`: 가장 비슷한 단어 10개와 유사도.
+- `NameError: name 'model_kr' is not defined`가 나오면 [셀 9]가 실패(파일 없음)했거나 아직 안 끝난 것이다. [셀 9]부터 다시 실행한다.
+- `limit=300000` 때문에 아래 결과는 책과 조금 다르다(예: `노력과 0.71`, `노력의 0.69`가 맨 위). 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```

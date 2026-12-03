@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap07/python_7장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `# 7.4.3 GUR`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `07_07_gru`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (9초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter07
+if not exist 07_07_gru.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 07_07_gru.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter07\07_07_gru.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter07` → `07_07_gru.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter07` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -11,7 +24,13 @@
 
 ## 준비
 
-- 데이터: 7-5-3과 같은 `SBUX.csv`. 경로를 `'SBUX.csv'`로 바꾼다.
+창 ②에서 (`chapter07` 폴더로 이동한 뒤 받는다. **7-5-3에서 이미 받았으면 건너뛴다**):
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter07
+curl -L -o SBUX.csv https://github.com/gilbutITbook/080289/raw/main/chap07/data/SBUX.csv
+cd ..
+```
+- 데이터: 7-5-3과 같은 `SBUX.csv`. 경로는 `'SBUX.csv'`로 이미 바꿔 두었다.
 - 추가 설치 없음.
 
 ---
@@ -40,7 +59,7 @@ device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 ## [셀 2] 데이터 불러오기
 
 ```python
-data=pd.read_csv('../chap07/data/SBUX.csv')
+data=pd.read_csv('SBUX.csv')  # ★ 변경 (책: '../chap07/data/SBUX.csv')
 print(data.dtypes)
 ```
 
@@ -173,7 +192,7 @@ class GRU(nn.Module):
 ## [셀 8] 설정값과 모델
 
 ```python
-num_epochs = 1000 
+num_epochs = 200   # ⏱ 변경 (책: num_epochs = 1000)
 learning_rate = 0.0001 
 
 input_size = 5 
@@ -201,7 +220,7 @@ for epoch in range(num_epochs):
         print("Epoch: %d, loss: %1.5f" % (epoch, loss.item()))
 ```
 
-> ⏱ **빨리 돌리기**: [셀 8]의 `num_epochs = 1000` → `num_epochs = 200`로 바꿔 적는다. 원래도 몇 초면 끝난다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: [셀 8]의 `num_epochs = 1000` → `num_epochs = 200`로 바꿔 두었다. 원래도 몇 초면 끝난다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```

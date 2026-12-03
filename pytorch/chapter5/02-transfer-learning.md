@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap05/python_5장.ipynb` (코드는 노트북 그대로)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `05_02_transfer_learning`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 1분 (61초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter05
+if not exist 05_02_transfer_learning.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 05_02_transfer_learning.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter05\05_02_transfer_learning.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter05` → `05_02_transfer_learning.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter05` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -17,18 +30,20 @@
 
 ## 준비
 
-**데이터 내려받기** (Anaconda Prompt, 노트북이 있는 폴더에서)
+**데이터 내려받기** (창 ②, `chapter05` 폴더로 이동한 뒤)
 
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter05
 curl -L -o catanddog.zip https://github.com/gilbutITbook/080289/raw/main/chap05/data/catanddog.zip
 mkdir catanddog
 tar -xf catanddog.zip -C catanddog
+cd ..
 ```
 
 - ZIP 안에 `train/`, `test/` 폴더가 바로 들어 있어서 `catanddog` 폴더를 먼저 만들고 그 안에 푼다.
-- 위처럼 받았다면 코드의 경로를 이렇게 바꾼다.
+- 코드의 경로는 이미 아래처럼 바꿔 두었다(`# ★ 변경`).
 
-| 셀 | 책 경로 | 바꿀 경로 |
+| 셀 | 책 경로 | 이 문서 코드 (이미 바꿈) |
 |---|---|---|
 | [셀 2] | `'../chap05/data/catanddog/train'` | `'catanddog/train'` |
 | [셀 9] | `'../chap05/data/catanddog/'` | `'catanddog/'` |
@@ -84,7 +99,7 @@ import matplotlib.pyplot as plt
 ## [셀 2] 훈련 데이터 불러오기
 
 ```python
-data_path = '../chap05/data/catanddog/train'
+data_path = 'catanddog/train'  # ★ 변경 (책: '../chap05/data/catanddog/train')
     
 transform = transforms.Compose(
                 [
@@ -204,7 +219,7 @@ print(model)
 ## [셀 9] 훈련 함수 정의
 
 ```python
-def train_model(model, dataloaders, criterion, optimizer, device, num_epochs=13, is_train=True):
+def train_model(model, dataloaders, criterion, optimizer, device, num_epochs=1, is_train=True):  # ⏱ 변경 (책: num_epochs=13)
     since = time.time()    
     acc_history = []
     loss_history = []
@@ -242,7 +257,7 @@ def train_model(model, dataloaders, criterion, optimizer, device, num_epochs=13,
 
         acc_history.append(epoch_acc.item())
         loss_history.append(epoch_loss)        
-        torch.save(model.state_dict(), os.path.join('../chap05/data/catanddog/', '{0:0=2d}.pth'.format(epoch)))
+        torch.save(model.state_dict(), os.path.join('catanddog/', '{0:0=2d}.pth'.format(epoch)))  # ★ 변경 (책: '../chap05/data/catanddog/')
         print()
 
     time_elapsed = time.time() - since
@@ -251,7 +266,7 @@ def train_model(model, dataloaders, criterion, optimizer, device, num_epochs=13,
     return acc_history, loss_history
 ```
 
-> ⏱ **빨리 돌리기**: 첫 줄의 `num_epochs=13` → `num_epochs=2`로 바꿔 적는다. 저장되는 가중치 파일도 2개(`00.pth`, `01.pth`)로 줄어 [셀 14] 평가도 빨라진다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: 첫 줄의 `num_epochs=13` → `num_epochs=1`로 바꿔 두었다. 저장되는 가중치 파일도 1개(`00.pth`)로 줄어 [셀 14] 평가도 빨라진다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 - `num_epochs=13`: 기본으로 13번 반복한다.
 - `running_loss += loss.item() * inputs.size(0)`: 배치 손실 × 배치 크기를 더해 전체 손실 합을 구한다.
@@ -298,11 +313,13 @@ Loss: 0.4387 Acc: 0.7948
 ```
 
 CPU에서는 에포크마다 시간이 꽤 걸린다.
+- `Epoch 0/12` 아래 분홍색 `UserWarning: Named tensors ...`는 파이토치 1.9가 내는 **경고**이다. 오류가 아니므로 기다리면 Loss/Acc가 이어서 나온다.
+- `Epoch 0/12`로 나오면 [셀 10] 첫 줄을 책대로(`num_epochs=13`) 적은 것이다. 13번 다 돌아도 되지만, 줄이려면 **Kernel → Interrupt** → [셀 10]을 `num_epochs=1`로 고쳐 다시 실행 → [셀 11]을 다시 실행한다(`Epoch 0/0`으로 나오면 맞다).
 
 ## [셀 12] 테스트 데이터 불러오기
 
 ```python
-test_path = '../chap05/data/catanddog/test'
+test_path = 'catanddog/test'  # ★ 변경 (책: '../chap05/data/catanddog/test')
 
 transform = transforms.Compose(
                 [
@@ -339,7 +356,7 @@ def eval_model(model, dataloaders, device):
     acc_history = []
     best_acc = 0.0
 
-    saved_models = glob.glob('../chap05/data/catanddog/' + '*.pth')
+    saved_models = glob.glob('catanddog/' + '*.pth')  # ★ 변경 (책: '../chap05/data/catanddog/')
     saved_models.sort()
     print('saved_model', saved_models)
 

@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap03/python_3장.ipynb` (코드는 노트북 그대로)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `03_02_svm`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (9초) — 데이터 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter03
+if not exist 03_02_svm.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 03_02_svm.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter03\03_02_svm.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter03` → `03_02_svm.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter03` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -13,7 +26,7 @@
 ## 준비
 
 - 데이터: sklearn에 들어 있는 붓꽃 데이터 (내려받을 필요 없음)
-- 추가 설치 없음. 단, [셀 1]의 `import tensorflow`는 아래 설명대로 처리한다.
+- 추가 설치 없음. [셀 1]의 `import tensorflow` 줄은 이미 `#`으로 막아 두었다(텐서플로 미설치).
 
 ---
 
@@ -25,13 +38,13 @@ from sklearn import metrics
 from sklearn import datasets
 from sklearn import model_selection
 
-import tensorflow as tf
+#import tensorflow as tf  # ★ 변경 (책: 주석 없음) 텐서플로 미설치, 이 예제에서 안 씀
 import os
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 ```
 
 - `from sklearn import svm`: SVM 모델이 들어 있는 모듈이다.
-- `import tensorflow as tf`: 이 예제에서는 **쓰지 않는** 줄인다. 지금 환경에는 텐서플로가 없으므로 이 줄을 `#`으로 주석 처리하고 실행한다.
+- `#import tensorflow as tf`: 책에는 있지만 이 예제에서는 **쓰지 않는** 줄이다. 텐서플로가 설치되어 있지 않아 그대로 두면 `ModuleNotFoundError`가 나므로 `#`으로 막아 두었다.
 - `os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'`: 텐서플로 경고 메시지를 숨기는 설정이다. 있어도 문제는 없다.
 
 ## [셀 2] 데이터 불러오기와 분리

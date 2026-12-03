@@ -3,8 +3,21 @@
 > ⚠️ 이 절의 코드는 공식 예제 노트북에 없고 책 본문(코드 7-1, 7-2)에만 있다. 책 설명을 바탕으로 같은 동작을 하도록 쓴 코드라 **책과 대조 필요**.
 > 책 코드의 `statsmodels.tsa.arima_model`, `pandas.datetime`, `read_csv(squeeze=True)`, `fit(disp=0)`은 지금 버전에서 **없어졌다**. 바뀐 줄에는 `# ★ 변경 (책: ...)`을 붙였다. ★ 주석은 입력하지 않아도 된다.
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `07_01_arima`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (10초) — 데이터 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter07
+if not exist 07_01_arima.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 07_01_arima.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter07\07_01_arima.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter07` → `07_01_arima.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter07` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -20,9 +33,11 @@
 
 ## 준비
 
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter07` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter07
 curl -L -o sales.csv https://github.com/gilbutITbook/080289/raw/main/chap07/data/sales.csv
+cd ..
 ```
 - 3년치 월별 판매량 데이터(36행)다. `Month` 열이 `1-01`처럼 "연도 끝자리-월"이다.
 - 책 경로는 `'../chap7/data/sales.csv'`다. 위처럼 받았으면 `'sales.csv'`로 쓴다(아래 코드는 이미 바꿔 두었다).

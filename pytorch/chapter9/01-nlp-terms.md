@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap09/python_9장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#9.1.1 자연어처리 용어 및 프로세스`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `09_01_nlp_terms`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (9초) — 데이터 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter09
+if not exist 09_01_nlp_terms.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 09_01_nlp_terms.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter09\09_01_nlp_terms.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter09` → `09_01_nlp_terms.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter09` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -42,15 +55,21 @@
 #!pip install nltk
 
 import nltk
-nltk.download()
+nltk.download('punkt')  # ★ 변경 (책: nltk.download()) 창이 뜨지 않게 필요한 자료만 받는다
 text=nltk.word_tokenize("Is it possible distinguishing cats and dogs")
 text
 ```
 
-- `nltk.download()`: 인자 없이 부르면 **NLTK Downloader 창**이 따로 뜬다. 아래 안내를 본다.
+- `nltk.download('punkt')`: 단어 토큰화에 필요한 자료(`punkt`)만 받는다. 출력에 `[nltk_data] ... True`가 나오면 된다.
 - `nltk.word_tokenize(...)`: 문장을 단어로 나눈다.
 
-> 💡 `nltk.download()`를 실행하면 작업 표시줄에 **NLTK Downloader** 창이 뜨고, 창을 닫을 때까지 셀이 끝나지 않는다. 창에서 **Download**를 눌러 전체를 받거나(오래 걸림) 그냥 창을 닫는다. 빨리 하려면 이 줄을 `nltk.download('punkt')`로 바꿔 적는다(책과 다름).
+- 이 문서대로(`'punkt'`) 적으면 **아무것도 고르지 않아도 된다.** 창이 뜨지 않고 바로 끝난다.
+
+> 💡 **책처럼 `nltk.download()`(괄호 안 비움)로 적어서 셀이 `[*]`로 멈췄을 때**
+> 1. 화면 아래 **작업 표시줄**에서 깃털 모양 아이콘 **NLTK Downloader** 창을 찾는다(브라우저 뒤에 숨어 있을 수 있다).
+> 2. 그 창에서 **아무것도 고르지 않고** 오른쪽 위 **X**로 닫는다. 창이 닫히면 셀이 이어서 실행된다.
+> 3. 셀 아래에 `Resource punkt not found` 빨간 오류가 나오면 `nltk.download()`를 `nltk.download('punkt')`로 고쳐 그 셀을 다시 실행한다.
+> 4. 출력이 `['Is', 'it', 'possible', ...]`이면 끝. 다음 셀로 간다.
 
 **▼ 출력값**
 ```

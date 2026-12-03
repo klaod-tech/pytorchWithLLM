@@ -6,6 +6,8 @@
 
 | 상황 | 설명 |
 |---|---|
+| 학습 셀에서 분홍색 `UserWarning: Named tensors and all their associated APIs are an experimental feature` | 파이토치 1.9의 `max_pool2d`가 내는 경고이다. 오류가 아니고 학습은 그대로 진행된다(아래에 Epoch 결과가 이어서 나온다). |
+| `TqdmDeprecationWarning: This function will be removed in tqdm==5.0.0` | 책 코드가 옛 이름 `tqdm_notebook`을 써서 나오는 경고이다. 지금 버전에서는 정상 동작하므로 그대로 둔다(진행 막대가 이어서 나온다). |
 | `ModuleNotFoundError: No module named 'torchsummary'` | `pip install "numpy<2" torchsummary` 후 Kernel → Restart를 한다. |
 | `ImportError: IProgress not found` | 주피터 진행 막대용 `ipywidgets`가 없는 것이다. `pip install "numpy<2" ipywidgets` 후 Kernel → Restart를 한다. |
 | `TqdmDeprecationWarning` | 공식 노트북에도 나오는 경고이다. 무시해도 된다. |

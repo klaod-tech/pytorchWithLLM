@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap05/python_5장.ipynb` (코드는 노트북 그대로)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `05_03_feature_map`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 1분 미만 (10초) — 데이터 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter05
+if not exist 05_03_feature_map.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 05_03_feature_map.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter05\05_03_feature_map.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter05` → `05_03_feature_map.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter05` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -13,13 +26,15 @@
 
 ## 준비
 
-**이미지 내려받기** (Anaconda Prompt, 노트북이 있는 폴더에서)
+**이미지 내려받기** (창 ②, `chapter05` 폴더로 이동한 뒤)
 
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter05
 curl -L -o cat.jpg https://github.com/gilbutITbook/080289/raw/main/chap05/data/cat.jpg
+cd ..
 ```
 
-위처럼 받았다면 [셀 5]의 경로 `"../chap05/data/cat.jpg"`를 `"cat.jpg"`로 바꾼다.
+[셀 5]의 경로는 `"cat.jpg"`로 이미 바꿔 두었다(`# ★ 변경`).
 
 **추가 설치**: `cv2`를 쓰므로 아래 [셀 0]에서 `opencv-python`을 설치한다.
 
@@ -174,7 +189,7 @@ class LayerActivations:
 ## [셀 5] 이미지 불러오기
 
 ```python
-img=cv2.imread("../chap05/data/cat.jpg")   
+img=cv2.imread("cat.jpg")     # ★ 변경 (책: "../chap05/data/cat.jpg")
 plt.imshow(img)
 img = cv2.resize(img, (100, 100), interpolation=cv2.INTER_LINEAR)
 img = ToTensor()(img).unsqueeze(0)

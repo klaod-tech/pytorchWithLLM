@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap07/python_7장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `# 7.2.2. RNN`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `07_03_rnn`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 9분 (529초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter07
+if not exist 07_03_rnn.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 07_03_rnn.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter07\07_03_rnn.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter07` → `07_03_rnn.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter07` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -65,6 +78,9 @@ device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 - `Field(sequential=True, batch_first=True, lower=True)`: 이번에는 길이를 고정하지 않고, 배치 차원을 앞에 둔다.
 - `train_data.split(split_ratio=0.8)`: 훈련 8 : 검증 2.
 - `build_vocab(..., max_size=10000, min_freq=10)`: 단어 사전을 만든다.
+
+> 💡 **멈춘 것처럼 보여도 기다린다.** `downloading aclImdb_v1.tar.gz ... 100%` 분홍 막대(오류 아님)가 나온 뒤에도 압축을 풀고 리뷰 파일 5만 개를 읽느라 **몇 분** 동안 아무 출력 없이 `[*]`로 있다. **Interrupt·Restart를 누르지 않는다**(처음부터 다시 읽는다). 이 셀 번호가 숫자로 바뀌면 끝난 것이다.
+> 7-2에서 이미 받았어도 이 노트북에서 파일을 다시 읽으므로 몇 분 걸린다(`.data` 폴더는 노트북 폴더에 하나만 있으면 다시 내려받지는 않는다).
 - `BATCH_SIZE = 100`.
 
 ## [셀 3] 반복자
@@ -188,7 +204,7 @@ def evaluate(model, val_iter):
 ```python
 BATCH_SIZE = 100
 LR = 0.001
-EPOCHS = 5
+EPOCHS = 1  # ⏱ 변경 (책: EPOCHS = 5)
 for e in range(1, EPOCHS + 1):
     train(model, optimizer, train_iterator)
     val_loss, val_accuracy = evaluate(model, valid_iterator)
@@ -197,7 +213,7 @@ for e in range(1, EPOCHS + 1):
 
 - `EPOCHS = 5`: 에포크마다 검증 손실·정확도를 출력한다.
 
-> ⏱ **빨리 돌리기**: `EPOCHS = 5` → `EPOCHS = 1`로 바꿔 적는다. 1회로 줄여도 약 9분 걸린다(이 PC에서 측정). 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `EPOCHS = 5` → `EPOCHS = 1`로 바꿔 두었다. 1회로 줄여도 약 9분 걸린다(이 PC에서 측정). 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```

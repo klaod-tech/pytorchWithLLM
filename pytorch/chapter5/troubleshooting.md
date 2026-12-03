@@ -6,6 +6,7 @@
 
 | 상황 | 설명 |
 |---|---|
+| 학습 셀에서 분홍색 `UserWarning: Named tensors and all their associated APIs are an experimental feature` | 파이토치 1.9의 `max_pool2d`가 내는 경고이다. 오류가 아니고 학습은 그대로 진행된다(아래에 Epoch 결과가 이어서 나온다). |
 | [셀 3] 내려받기 실패 (`HTTP Error`, `URLError`) | 인터넷 연결을 확인한다. 파이토치 1.9의 내려받기 주소가 지금도 동작하는지는 **확인 필요**하다. 실패하면 잠시 뒤 다시 실행해 본다. |
 | [셀 3] `UserWarning: The given NumPy array is not writeable` | 공식 노트북에도 나오는 경고이고 문제없다. |
 | 정확도 숫자가 책과 조금 다름 | 가중치가 무작위로 시작해서 실행할 때마다 조금씩 다르다. |

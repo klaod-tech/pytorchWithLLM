@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap06/python_6장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#6.1.4 VGGNet`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `06_03_vggnet`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 3분 (187초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter06
+if not exist 06_03_vggnet.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 06_03_vggnet.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter06\06_03_vggnet.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter06` → `06_03_vggnet.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter06` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -16,12 +29,14 @@
 **데이터 내려받기** (6장 노트북 폴더에서. 5장의 `catanddog`와 내용이 다르다.)
 
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter06
 curl -L -o catanddog.zip https://github.com/gilbutITbook/080289/raw/main/chap06/data/catanddog.zip
 mkdir catanddog
 tar -xf catanddog.zip -C catanddog
+cd ..
 ```
 
-| 셀 | 책 경로 | 바꿀 경로 |
+| 셀 | 책 경로 | 이 문서 코드 (이미 바꿈) |
 |---|---|---|
 | [셀 9] | `'../chap06/data/catanddog/train'` | `'catanddog/train'` |
 | [셀 9] | `'../chap06/data/catanddog/test'` | `'catanddog/test'` |
@@ -189,8 +204,8 @@ test_transforms = transforms.Compose([
 > 노트북에서는 위 전처리와 아래 데이터 불러오기가 서로 다른 셀이지만, 이 문서에서는 [셀 9] 하나로 묶었다. 두 셀로 나눠 적어도 결과는 같다.
 
 ```python
-train_path = '../chap06/data/catanddog/train'
-test_path = '../chap06/data/catanddog/test'
+train_path = 'catanddog/train'  # ★ 변경 (책: '../chap06/data/catanddog/train')
+test_path = 'catanddog/test'  # ★ 변경 (책: '../chap06/data/catanddog/test')
 
 train_dataset = torchvision.datasets.ImageFolder(
     train_path,
@@ -353,7 +368,7 @@ def epoch_time(start_time, end_time):
 ## [셀 19] 훈련 실행
 
 ```python
-EPOCHS = 5
+EPOCHS = 1  # ⏱ 변경 (책: EPOCHS = 5)
 best_valid_loss = float('inf')
 for epoch in range(EPOCHS):    
     start_time = time.monotonic()    
@@ -362,7 +377,7 @@ for epoch in range(EPOCHS):
         
     if valid_loss < best_valid_loss:
         best_valid_loss = valid_loss
-        torch.save(model.state_dict(), '../chap06/data/VGG-model.pt')
+        torch.save(model.state_dict(), 'VGG-model.pt')  # ★ 변경 (책: '../chap06/data/VGG-model.pt')
 
     end_time = time.monotonic()
     epoch_mins, epoch_secs = epoch_time(start_time, end_time)
@@ -372,7 +387,7 @@ for epoch in range(EPOCHS):
     print(f'\t Valid. Loss: {valid_loss:.3f} |  Valid. Acc: {valid_acc*100:.2f}%')
 ```
 
-> ⏱ **빨리 돌리기**: `EPOCHS = 5` → `EPOCHS = 1`로 바꿔 적는다. 그래도 에포크 하나에 몇 분 걸린다. 메모리가 부족하면 [셀 13]의 `BATCH_SIZE = 128`도 `32`로 줄인다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `EPOCHS = 5` → `EPOCHS = 1`로 바꿔 두었다. 그래도 에포크 하나에 몇 분 걸린다. 메모리가 부족하면 [셀 13]의 `BATCH_SIZE = 128`도 `32`로 줄인다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 - `best_valid_loss = float('inf')`: 가장 좋은 검증 손실을 무한대로 시작한다.
 - `time.monotonic()`: 걸린 시간을 재려고 현재 시각을 기록한다.
@@ -389,7 +404,7 @@ Epoch: 01 | Epoch Time: 8m 27s
 ## [셀 20] 테스트 정확도
 
 ```python
-model.load_state_dict(torch.load('../chap06/data/VGG-model.pt'))
+model.load_state_dict(torch.load('VGG-model.pt'))  # ★ 변경 (책: '../chap06/data/VGG-model.pt')
 test_loss, test_acc = evaluate(model, test_iterator, criterion, device)
 print(f'Test Loss: {test_loss:.3f} | Test Acc: {test_acc*100:.2f}%')
 ```

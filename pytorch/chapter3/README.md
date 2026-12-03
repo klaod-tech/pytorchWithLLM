@@ -10,7 +10,7 @@
 - `[셀 N]` 하나 = 주피터 노트북 셀 하나. 위에서부터 그대로 옮겨 적고 **Shift+Enter**로 실행한다.
 - 코드 아래 글머리(`- 코드: 설명`)는 그 줄이 하는 일이다. 입력하지 않는다.
 - **▼ 출력값** 표시가 붙은 블록은 **실행 결과**다(내 결과와 숫자가 달라도 괜찮다).
-- 데이터 경로는 `'../chap03/data/파일이름'`으로 적혀 있다. 데이터를 노트북과 같은 폴더에 두었으면 `'파일이름'`만 남긴다.
+- 코드의 데이터 경로는 **파일 이름만** 쓰도록 이미 바꿔 두었다(`# ★ 변경 (책: ...)`). 데이터는 **노트북과 같은 폴더**에 받는다.
 - 모든 코드는 공식 예제 `chap03/python_3장.ipynb` 그대로다.
 
 ## 진행 순서
@@ -25,21 +25,23 @@
 | - | [troubleshooting.md](troubleshooting.md) | 문서별 오류와 주의사항 | | |
 
 ## 준비 (데이터)
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter03` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter03
 curl -L -o iris.data https://github.com/gilbutITbook/080289/raw/main/chap03/data/iris.data
 curl -L -o train.csv https://github.com/gilbutITbook/080289/raw/main/chap03/data/titanic/train.csv
 curl -L -o weather.csv https://github.com/gilbutITbook/080289/raw/main/chap03/data/weather.csv
 curl -L -o "sales data.csv" "https://github.com/gilbutITbook/080289/raw/main/chap03/data/sales%20data.csv"
 curl -L -o "credit card.csv" "https://github.com/gilbutITbook/080289/raw/main/chap03/data/credit%20card.csv"
+cd ..
 ```
 - `sales data.csv`, `credit card.csv`는 이름에 띄어쓰기가 있어서 따옴표로 감싼다.
-- 02(SVM) [셀 1]의 `import tensorflow as tf`는 `#`으로 막고 실행한다(텐서플로 미설치, 이 예제에서 안 씀).
+- 02(SVM) [셀 1]의 `import tensorflow as tf`는 문서 코드에서 이미 `#`으로 막아 두었다(텐서플로 미설치, 이 예제에서 안 씀).
 
-## 캡처·커밋 지점
-각 시점에서 **주피터 화면**(실행 결과)을 캡처하고, 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
+## 커밋 지점
+각 시점에서 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
 
-| 시점(문서·셀) | 노트북 이름 예시 | 화면에 보일 결과 | 커밋 메시지 예시 |
+| 시점(문서·셀) | 노트북 이름 예시 | 확인할 결과 | 커밋 메시지 예시 |
 |---|---|---|---|
 | 01 [셀 6] | `03_01_knn` | `정확도 ... 으로 최적의 k는 ... 입니다.` | `3장 3-1-1 KNN` |
 | 02 [셀 3] | `03_02_svm` | `정확도: 0.988889` | `3장 3-1-2 SVM` |

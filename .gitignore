@@ -10,6 +10,8 @@ dogs-vs-cats/
 *.csv
 *.data
 *.jpg
+*.vec
+glove.6B.*
 
 # 학습한 가중치·모델 파일
 *.pth

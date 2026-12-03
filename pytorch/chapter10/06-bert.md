@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap10/python_10장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#10.2.1 Bert`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `10_06_bert`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 19분 (1163초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
+if not exist 10_06_bert.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 10_06_bert.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter10\10_06_bert.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter10` → `10_06_bert.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter10` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -13,15 +26,17 @@
 
 ## 준비
 
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter10` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter10
 curl -L -o training.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/training.txt
 curl -L -o validing.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/validing.txt
 curl -L -o testing.txt https://github.com/gilbutITbook/080289/raw/main/chap10/data/testing.txt
+cd ..
 ```
 - 탭으로 나뉜 `id, document, label` 파일이다(약 2만 줄씩).
 
-| 셀 | 책 경로 | 바꿀 경로 |
+| 셀 | 책 경로 | 이 문서 코드 (이미 바꿈) |
 |---|---|---|
 | [셀 2] | `'../chap10/data/training.txt'` 등 3곳 | `'training.txt'` 등 |
 | [셀 8] | `'../chap10/data/model.pt'`, `'../chap10/data/metrics.pt'` (3곳) | `'model.pt'`, `'metrics.pt'` |
@@ -69,9 +84,9 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 ## [셀 2] 데이터 불러오기
 
 ```python
-train_df = pd.read_csv('../chap10/data/training.txt', sep='\t')
-valid_df = pd.read_csv('../chap10/data/validing.txt', sep='\t')
-test_df = pd.read_csv('../chap10/data/testing.txt', sep='\t')
+train_df = pd.read_csv('training.txt', sep='\t')  # ★ 변경 (책: '../chap10/data/training.txt')
+valid_df = pd.read_csv('validing.txt', sep='\t')  # ★ 변경 (책: '../chap10/data/validing.txt')
+test_df = pd.read_csv('testing.txt', sep='\t')  # ★ 변경 (책: '../chap10/data/testing.txt')
 ```
 
 - `sep='\t'`: 탭으로 나뉜 파일.
@@ -79,14 +94,14 @@ test_df = pd.read_csv('../chap10/data/testing.txt', sep='\t')
 ## [셀 3] 10%만 쓰기
 
 ```python
-train_df = train_df.sample(frac=0.1, random_state=500)
-valid_df = valid_df.sample(frac=0.1, random_state=500)
-test_df = test_df.sample(frac=0.1, random_state=500)
+train_df = train_df.sample(frac=0.01, random_state=500)  # ⏱ 변경 (책: frac=0.1)
+valid_df = valid_df.sample(frac=0.01, random_state=500)  # ⏱ 변경 (책: frac=0.1)
+test_df = test_df.sample(frac=0.01, random_state=500)  # ⏱ 변경 (책: frac=0.1)
 ```
 
 - `sample(frac=0.1, random_state=500)`: 각 데이터의 10%만 무작위로 뽑는다(정해진 방식).
 
-> ⏱ **빨리 돌리기**: `frac=0.1` → `frac=0.01` (3줄 모두)로 바꿔 적는다. CPU에서 BERT 학습은 매우 느리다. 1%면 훈련 약 200개. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `frac=0.1` → `frac=0.01` (3줄 모두)로 바꿔 두었다. CPU에서 BERT 학습은 매우 느리다. 1%면 훈련 약 200개. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 ## [셀 4] 데이터셋 클래스
 
@@ -252,10 +267,10 @@ def train(model,
                 
                 if best_valid_loss > average_valid_loss:
                     best_valid_loss = average_valid_loss
-                    save_checkpoint('../chap10/data/model.pt', model, best_valid_loss)
-                    save_metrics('../chap10/data/metrics.pt', train_loss_list, valid_loss_list, global_steps_list)
+                    save_checkpoint('model.pt', model, best_valid_loss)  # ★ 변경 (책: '../chap10/data/model.pt')
+                    save_metrics('metrics.pt', train_loss_list, valid_loss_list, global_steps_list)  # ★ 변경 (책: '../chap10/data/metrics.pt')
     
-    save_metrics('../chap10/data/metrics.pt', train_loss_list, valid_loss_list, global_steps_list)
+    save_metrics('metrics.pt', train_loss_list, valid_loss_list, global_steps_list)  # ★ 변경 (책: '../chap10/data/metrics.pt')
     print('훈련 종료!')
 ```
 
@@ -268,13 +283,13 @@ def train(model,
 
 ```python
 optimizer = optim.Adam(model.parameters(), lr=2e-5)
-train(model=model, optimizer=optimizer)
+train(model=model, optimizer=optimizer, num_epochs=1)  # ⏱ 변경 (책: train(model=model, optimizer=optimizer))
 ```
 
 - `Adam(..., lr=2e-5)`: BERT 미세 조정에 흔히 쓰는 작은 학습률.
 - 기본 `num_epochs = 5`.
 
-> ⏱ **빨리 돌리기**: `train(model=model, optimizer=optimizer)` → `train(model=model, optimizer=optimizer, num_epochs=1)`로 바꿔 적는다. [셀 3]의 1%와 함께 쓰면 수 분~십여 분 걸린다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `train(model=model, optimizer=optimizer)` → `train(model=model, optimizer=optimizer, num_epochs=1)`로 바꿔 두었다. [셀 3]의 1%와 함께 쓰면 수 분~십여 분 걸린다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```
@@ -291,7 +306,7 @@ Model saved to ==> e:/torch/chap10/data/model.pt
 ## [셀 10] 손실 그래프
 
 ```python
-train_loss_list, valid_loss_list, global_steps_list = load_metrics('../chap10/data/metrics.pt')
+train_loss_list, valid_loss_list, global_steps_list = load_metrics('metrics.pt')  # ★ 변경 (책: '../chap10/data/metrics.pt')
 plt.plot(global_steps_list, train_loss_list, label='Train')
 plt.plot(global_steps_list, valid_loss_list, label='Valid')
 plt.xlabel('Global Steps')
@@ -350,7 +365,7 @@ def evaluate(model, test_loader):
 
 ```python
 best_model = model.to(device)
-load_checkpoint('../chap10/data/model.pt', best_model)
+load_checkpoint('model.pt', best_model)  # ★ 변경 (책: '../chap10/data/model.pt')
 evaluate(best_model, test_loader)
 ```
 

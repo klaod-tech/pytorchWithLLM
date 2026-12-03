@@ -26,24 +26,26 @@
 | - | [troubleshooting.md](troubleshooting.md) | 문서별 오류와 책 코드 버그 | | | | |
 
 ## 준비 (데이터)
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter06` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter06
 curl -L -o dogs-vs-cats.zip https://github.com/gilbutITbook/080289/raw/main/chap06/data/dogs-vs-cats.zip
 mkdir dogs-vs-cats
 tar -xf dogs-vs-cats.zip -C dogs-vs-cats
 curl -L -o catanddog.zip https://github.com/gilbutITbook/080289/raw/main/chap06/data/catanddog.zip
 mkdir catanddog
 tar -xf catanddog.zip -C catanddog
+cd ..
 ```
 - ZIP 안에 맨 위 폴더가 없어서 폴더를 먼저 만들고 그 안에 푼다.
-- 6장 `catanddog`는 5장 것과 **내용이 다르다**. 같은 작업폴더에 5장 `catanddog`가 있으면 먼저 `ren catanddog catanddog5`로 이름을 바꾼다.
+- 6장 `catanddog`는 5장 것과 **내용이 다르다**. `chapter06` 폴더에 따로 받으므로 섞이지 않는다.
 - 경로를 바꿀 때 `dogs-vs-cats/Cat/`처럼 **슬래시(`/`)를 유지**한다. 코드가 `/`로 파일 이름을 잘라 개·고양이 레이블을 정한다.
 - 03의 VGG11-BN 가중치(약 500MB), 04의 ResNet50 가중치(약 100MB)는 구조 비교용이라 그 셀은 건너뛰어도 된다.
 
-## 캡처·커밋 지점
-각 시점에서 **주피터 화면**(실행 결과)을 캡처하고, 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
+## 커밋 지점
+각 시점에서 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
 
-| 시점(문서·셀) | 노트북 이름 예시 | 화면에 보일 결과 | 커밋 메시지 예시 |
+| 시점(문서·셀) | 노트북 이름 예시 | 확인할 결과 | 커밋 메시지 예시 |
 |---|---|---|---|
 | 01 [셀 12] | `06_01_lenet` | `torchsummary` 요약표 | `6장 6-1-1 LeNet 모델` |
 | 01 [셀 17] | `06_01_lenet` | `Best val Acc: 0.6...` | `6장 6-1-1 LeNet 학습` |

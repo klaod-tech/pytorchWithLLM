@@ -22,17 +22,19 @@
 | - | [troubleshooting.md](troubleshooting.md) | 문서별 오류와 주의사항 | | | |
 
 ## 준비 (데이터)
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter11` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter11
 curl -L -o iris.csv https://github.com/gilbutITbook/080289/raw/main/chap11/data/iris.csv
 curl -L -o data.npy https://github.com/gilbutITbook/080289/raw/main/chap11/data/data.npy
+cd ..
 ```
 - 3장 `iris.data`와 다른 파일이다(열 이름이 있는 CSV).
 
-## 캡처·커밋 지점
-각 시점에서 **주피터 화면**(실행 결과)을 캡처하고, 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
+## 커밋 지점
+각 시점에서 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
 
-| 시점(문서·셀) | 노트북 이름 예시 | 화면에 보일 결과 | 커밋 메시지 예시 |
+| 시점(문서·셀) | 노트북 이름 예시 | 확인할 결과 | 커밋 메시지 예시 |
 |---|---|---|---|
 | 01 [셀 13] | `11_01_kmeans` | 군집 색 산점도와 중심 | `11장 11-2-1 K-평균` |
 | 02 [셀 2] | `11_02_gmm` | 평균·공분산, 등고선 그림 | `11장 11-2-2 GMM` |

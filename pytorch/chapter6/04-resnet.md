@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap06/python_6장.ipynb` (코드는 노트북 그대로. 노트북 제목은 `#6.1.6 ResNset`)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `06_04_resnet`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 3분 (168초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter06
+if not exist 06_04_resnet.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 06_04_resnet.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter06\06_04_resnet.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter06` → `06_04_resnet.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter06` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -19,10 +32,18 @@
 
 ## 준비
 
-- 데이터: 6-1-1과 같은 `dogs-vs-cats` 폴더를 쓴다(6-1-1의 "준비" 참고).
+창 ②에서 (`chapter06` 폴더로 이동한 뒤 받는다. **6-1-1에서 이미 받았으면 건너뛴다**):
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter06
+curl -L -o dogs-vs-cats.zip https://github.com/gilbutITbook/080289/raw/main/chap06/data/dogs-vs-cats.zip
+mkdir dogs-vs-cats
+tar -xf dogs-vs-cats.zip -C dogs-vs-cats
+cd ..
+```
+- 데이터: 6-1-1과 같은 `dogs-vs-cats` 폴더를 쓴다.
 - 추가 설치: `cv2`를 불러온다. 6-1-1의 [셀 0]을 실행하지 않았다면 아래 [셀 0]을 먼저 실행한다.
 
-| 셀 | 책 경로 | 바꿀 경로 |
+| 셀 | 책 경로 | 이 문서 코드 (이미 바꿈) |
 |---|---|---|
 | [셀 4] | `r'../chap06/data/dogs-vs-cats/Cat/'` | `r'dogs-vs-cats/Cat/'` |
 | [셀 4] | `r'../chap06/data/dogs-vs-cats/Dog/'` | `r'dogs-vs-cats/Dog/'` |
@@ -97,8 +118,8 @@ batch_size = 32
 ## [셀 4] 이미지 경로 모으기
 
 ```python
-cat_directory = r'../chap06/data/dogs-vs-cats/Cat/'
-dog_directory = r'../chap06/data/dogs-vs-cats/Dog/'
+cat_directory = r'dogs-vs-cats/Cat/'  # ★ 변경 (책: r'../chap06/data/dogs-vs-cats/Cat/')
+dog_directory = r'dogs-vs-cats/Dog/'  # ★ 변경 (책: r'../chap06/data/dogs-vs-cats/Dog/')
 
 cat_images_filepaths = sorted([os.path.join(cat_directory, f) for f in os.listdir(cat_directory)])   
 dog_images_filepaths = sorted([os.path.join(dog_directory, f) for f in os.listdir(dog_directory)])
@@ -502,7 +523,7 @@ def epoch_time(start_time, end_time):
 
 ```python
 best_valid_loss = float('inf')
-EPOCHS = 10
+EPOCHS = 1  # ⏱ 변경 (책: EPOCHS = 10)
 
 for epoch in range(EPOCHS):    
     start_time = time.monotonic()
@@ -512,7 +533,7 @@ for epoch in range(EPOCHS):
         
     if valid_loss < best_valid_loss:
         best_valid_loss = valid_loss
-        torch.save(model.state_dict(), '../chap06/data/ResNet-model.pt')
+        torch.save(model.state_dict(), 'ResNet-model.pt')  # ★ 변경 (책: '../chap06/data/ResNet-model.pt')
 
     end_time = time.monotonic()
     epoch_mins, epoch_secs = epoch_time(start_time, end_time)
@@ -524,7 +545,7 @@ for epoch in range(EPOCHS):
           f'Valid Acc @5: {valid_acc_5*100:6.2f}%')
 ```
 
-> ⏱ **빨리 돌리기**: `EPOCHS = 10` → `EPOCHS = 1`로 바꿔 적는다. 에포크 하나에 약 4분. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `EPOCHS = 10` → `EPOCHS = 1`로 바꿔 두었다. 에포크 하나에 약 4분. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 **▼ 출력값**
 ```
@@ -564,7 +585,7 @@ res = pd.DataFrame({
 res.sort_values(by='id', inplace=True)
 res.reset_index(drop=True, inplace=True)
 
-res.to_csv('../chap06/data/ReNet.csv', index=False)
+res.to_csv('ReNet.csv', index=False)  # ★ 변경 (책: '../chap06/data/ReNet.csv')
 res.head(10)
 ```
 

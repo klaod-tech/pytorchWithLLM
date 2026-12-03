@@ -29,17 +29,19 @@
 | - | [troubleshooting.md](troubleshooting.md) | 문서별 오류와 주의사항 | | | |
 
 ## 준비 (데이터)
-창 ②에서 `cd /d 작업폴더` 후:
+창 ②에서 (`chapter07` 폴더로 이동한 뒤 받는다):
 ```
+cd /d C:\Users\301B-00\pytorchLLM\chapter07
 curl -L -o sales.csv https://github.com/gilbutITbook/080289/raw/main/chap07/data/sales.csv
 curl -L -o SBUX.csv https://github.com/gilbutITbook/080289/raw/main/chap07/data/SBUX.csv
+cd ..
 ```
 - IMDB와 MNIST는 코드가 자동으로 내려받는다(인터넷 필요).
 
-## 캡처·커밋 지점
-각 시점에서 **주피터 화면**(실행 결과)을 캡처하고, 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
+## 커밋 지점
+각 시점에서 노트북을 저장(Ctrl+S)한 뒤 창 ②에서 커밋·푸시한다(`git add .` → `git commit -m "..."` → `git push`).
 
-| 시점(문서·셀) | 노트북 이름 예시 | 화면에 보일 결과 | 커밋 메시지 예시 |
+| 시점(문서·셀) | 노트북 이름 예시 | 확인할 결과 | 커밋 메시지 예시 |
 |---|---|---|---|
 | 01 [셀 1], [셀 2] | `07_01_arima` | ARIMA 요약표, 잔차 그래프, `Test MSE` | `7장 7-2-4 ARIMA` |
 | 02 [셀 14] | `07_02_rnn_cell` | `epoch: 0 loss: ... accuracy: ...` | `7장 7-4-1 RNN 셀` |

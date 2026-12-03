@@ -2,8 +2,21 @@
 
 > 출처: 출판사 공식 예제 `chap05/python_5장.ipynb` (코드는 노트북 그대로)
 > 막히면 [troubleshooting.md](troubleshooting.md)
-> 📓 **새 노트북**: 주피터 **New → 가상환경이름** → 위쪽 `Untitled`를 눌러 제목을 `05_01_cnn_fashionmnist`으로 바꾼다. 이 문서의 셀은 모두 이 노트북에 적는다.
 > ⏱ **이 PC에서 실제로 걸린 시간 (문서 전체)**: 약 3분 (189초) — `⏱ 빨리 돌리기` 적용, 데이터·가중치 내려받기 포함. 2026-12-02 측정.
+
+## 📓 노트북 만들기 (창 ②)
+
+```
+cd /d C:\Users\301B-00\pytorchLLM\chapter05
+if not exist 05_01_cnn_fashionmnist.ipynb echo {"cells":[],"metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},"nbformat":4,"nbformat_minor":5}> 05_01_cnn_fashionmnist.ipynb
+cd ..
+```
+
+- 창 ②(Anaconda Prompt)에 세 줄을 한 번에 붙여 넣는다. 빈 노트북 `chapter05\05_01_cnn_fashionmnist.ipynb`가 생긴다.
+- `if not exist`: 같은 이름의 노트북이 이미 있으면 **만들지 않는다**(적어 둔 셀이 지워지지 않는다).
+- 브라우저의 주피터 **Home** 탭 → `chapter05` → `05_01_cnn_fashionmnist.ipynb`를 눌러 연다(안 보이면 F5). 이 문서의 셀은 모두 이 노트북에 적는다.
+- 커널(오른쪽 위)이 `가상환경이름`이 아니면 **Kernel → Change Kernel**에서 고른다. 주피터를 가상환경에서 켰으므로 `Python 3`도 같은 환경이다.
+- 폴더가 없다는 오류가 나면 `chapter05` 폴더를 먼저 만든다.
 
 ## 핵심 개념
 
@@ -20,7 +33,7 @@
 ## 준비
 
 - 추가 설치 없음
-- 데이터: [셀 3]을 실행하면 FashionMNIST(약 30MB)를 **자동으로 내려받는다**(인터넷 필요). `"../chap05/data"` 폴더에 저장되므로, 노트북 폴더에 받고 싶다면 이 경로를 `"data"`로 바꾼다.
+- 데이터: [셀 3]을 실행하면 FashionMNIST(약 30MB)를 **자동으로 내려받는다**(인터넷 필요). 노트북 옆 `data` 폴더에 저장된다(경로는 코드에 이미 반영).
 - CPU에서 훈련 셀([셀 8], [셀 11])은 각각 몇 분 이상 걸린다.
 
 ---
@@ -55,13 +68,13 @@ GPU가 없으므로 CPU가 선택된다.
 ## [셀 3] FashionMNIST 내려받기
 
 ```python
-train_dataset  = torchvision.datasets.FashionMNIST("../chap05/data", download=True, transform=
+train_dataset  = torchvision.datasets.FashionMNIST("data", download=True, transform=  # ★ 변경 (책: "../chap05/data")
                                                 transforms.Compose([transforms.ToTensor()]))
-test_dataset  = torchvision.datasets.FashionMNIST("../chap05/data", download=True, train=False, transform=
+test_dataset  = torchvision.datasets.FashionMNIST("data", download=True, train=False, transform=  # ★ 변경 (책: "../chap05/data")
                                                transforms.Compose([transforms.ToTensor()])) 
 ```
 
-- `FashionMNIST("../chap05/data", download=True, ...)`: 데이터가 없으면 내려받아 지정 폴더에 저장한다. 훈련용 6만 장이다.
+- `FashionMNIST("data", download=True, ...)`: 데이터가 없으면 내려받아 지정 폴더에 저장한다. 훈련용 6만 장이다.
 - `train=False`: 테스트용 1만 장을 불러온다.
 - `transforms.ToTensor()`: 이미지를 0~1 값의 텐서 (1, 28, 28)로 바꾼다.
 
@@ -150,7 +163,7 @@ FashionDNN(
 ## [셀 8] DNN 훈련
 
 ```python
-num_epochs = 5
+num_epochs = 1  # ⏱ 변경 (책: num_epochs = 5)
 count = 0
 loss_list = []
 iteration_list = []
@@ -195,7 +208,7 @@ for epoch in range(num_epochs):
             print("Iteration: {}, Loss: {}, Accuracy: {}%".format(count, loss.data, accuracy))
 ```
 
-> ⏱ **빨리 돌리기**: `num_epochs = 5` → `num_epochs = 1`로 바꿔 적는다. 학습 600번, 정확도 측정 12번으로 줄어든다. [셀 11]도 같이 바꾼다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
+> ⏱ **빨리 돌리기 (코드에 이미 적용, `# ⏱ 변경`)**: `num_epochs = 5` → `num_epochs = 1`로 바꿔 두었다. 학습 600번, 정확도 측정 12번으로 줄어든다. [셀 11]도 같이 바꿔 두었다. 정확도·손실·그래프는 책과 달라지지만 실습 확인에는 문제없다.
 
 - `num_epochs = 5`: 전체 데이터를 5번 반복한다. 배치가 600개라 모두 3000번 학습한다.
 - `images.view(100, 1, 28, 28)`: 배치 100장을 (100, 1, 28, 28) 모양으로 맞춘다.
@@ -268,7 +281,7 @@ print(model)
 
 ## [셀 11] CNN 훈련
 
-[셀 8]과 **코드가 완전히 같다**. [셀 8]에서 `num_epochs = 1`로 바꿨다면 여기서도 `1`로 적는다. [셀 8]을 그대로 다시 적어 실행하면 이번에는 CNN 모델이 학습된다(`model`이 CNN으로 바뀌었기 때문).
+[셀 8]과 **코드가 완전히 같다**. [셀 8]처럼 `num_epochs = 1`(`# ⏱ 변경`)도 그대로 적는다. [셀 8]을 그대로 다시 적어 실행하면 이번에는 CNN 모델이 학습된다(`model`이 CNN으로 바뀌었기 때문).
 
 **▼ 출력값**
 ```
